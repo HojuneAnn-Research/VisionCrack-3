@@ -3,6 +3,7 @@ Data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
 Copyright (c) 2026 Hojune Ann, Yong-Rae Yu, Yongsoo Kim, Jong-Jae Lee
 
 The following material is licensed under CC BY 4.0:
+  - the photographs in images/ and the files in shape_model/results/
   - the images in 1_opaque_W/ to 8_transparent_WO/
   - the eight image archives of release v1.0 (*_VisionCrack3.zip), including
     the measurement outputs they contain

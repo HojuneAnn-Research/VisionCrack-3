@@ -1,9 +1,48 @@
 # VisionCrack-3: images, code and results
 
+Data and code for measuring the width of a crack in one smartphone photograph, with a barcode printed on transparent film as the reference. The repository serves two manuscripts by Hojune Ann, Yong-Rae Yu, Yongsoo Kim and Jong-Jae Lee.
+
+| Manuscript | Material |
+|---|---|
+| **Crack-Width Measurement Using a Shape Model Learned from a Transparent In-Image Barcode** (under review) | [`images/`](images) and [`shape_model/`](shape_model), described first |
+| **Subpixel Crack-Width Measurement on Textured Surfaces with a Transparent Barcode Reference: A Controlled Smartphone Study** (earlier version of the study) | all other files and release v1.0, described [below](#earlier-version-of-the-study-release-v10) |
+
+## Shape model learned from the barcode
+
+### Photographs
+
+All photographs were taken by hand with one smartphone and are the files that were analysed (3024 x 4032 px). Every photograph shows the label with the barcode, printed on transparent film except in `wall_crack_opaque_film`.
+
+| Folder | Photographs | Contents |
+|---|---|---|
+| `images/A4_paper` | 10 | printed gauge with 14 lines of 0.50 to 2.50 mm on A4 paper |
+| `images/wall` | 10 | the same gauge on a wall |
+| `images/porous_concrete` | 10 | on porous concrete |
+| `images/fabric` | 10 | on fabric |
+| `images/grey_concrete` | 10 | on grey concrete |
+| `images/wall_crack` | 10 | crack in a painted wall, 0.40 mm by the crack scale on the line where the paint changes colour |
+| `images/wall_crack_opaque_film` | 10 | the same crack, barcode on opaque film |
+| `images/concrete_crack` | 10 | crack in concrete with four points marked by two red dots each; 0.50, 0.30, 0.40 and 0.55 mm by the crack scale |
+
+The 44 photographs of the test set are listed in [`shape_model/results/photographs.csv`](shape_model/results/photographs.csv). One photograph of each surface was used while the method was developed and is not in the test set, and the wall folder holds one more photograph that was not used. The photographs in `images/concrete_crack` are lossless WebP copies of the original PNG files.
+
+### Measure one photograph
+
+```
+git clone --depth 1 https://github.com/HojuneAnn-Research/VisionCrack-3.git
+cd VisionCrack-3/shape_model
+pip install -r requirements.txt
+python measure.py ../images/concrete_crack/1786287857.webp --between 966,2614,976,2746
+```
+
+The program trains the shape model on the barcode of that photograph (about one minute on a processor), and prints the width of the crack between the two given points with its 90 % range. `python report.py` prints the numbers of the paper from the saved results. The other scripts and all result files are described in [`shape_model/README.md`](shape_model/README.md).
+
+## Earlier version of the study (release v1.0)
+
 Data and code for the manuscript
 
 > **Subpixel Crack-Width Measurement on Textured Surfaces with a Transparent Barcode Reference: A Controlled Smartphone Study**
-> Hojune Ann, Yong-Rae Yu, Yongsoo Kim, Jong-Jae Lee (manuscript under review).
+> Hojune Ann, Yong-Rae Yu, Yongsoo Kim, Jong-Jae Lee.
 
 ![How it works, shown on a real capture (wood surface, transparent reference)](overview_real.gif)
 
@@ -11,7 +50,7 @@ Schematic of the pipeline (Figure 1 of the paper, step by step):
 
 ![Pipeline overview](overview.gif)
 
-## Quick start (eight sample images in this repository)
+### Quick start (eight sample images in this repository)
 
 The eight folders `1_opaque_W/` to `8_transparent_WO/` each hold one original, unmodified capture from that condition. Install the packages and measure any of them, for example the wood capture with the transparent reference:
 
@@ -33,7 +72,7 @@ The console lists the 14 measured widths against the nominal gauge widths, and `
 | `7_transparent_FA/FA1.png` | fabric, transparent | `--bc-roi 1084,3211,780,268 --bc-y 41 --cr-roi 915,2564,1177,185 --cr-y 92 --keystone` | 0.0507 |
 | `8_transparent_WO/WO1.png` | wood, transparent | `--bc-roi 1104,3114,770,332 --bc-y 166 --cr-roi 903,2564,1189,141 --cr-y 70 --keystone` | 0.0421 |
 
-## Files
+### Files
 
 The code, the run log and the analysis files are in this repository. The eight image archives are attached to the GitHub release (v1.0) because each exceeds the 100 MB file limit of a repository.
 
@@ -81,11 +120,11 @@ analysis/
 
 To run the scripts, unzip the eight condition archives into a folder `images/`, put `results_summary.csv` into `images/`, and keep `analysis/` next to `images/`.
 
-## Ground truth
+### Ground truth
 
 The target is a printed crack-width gauge on transparent film. The ground truth is the nominal (design) width of the 14 evaluated lines: 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 1.00, 1.50, 2.00 and 2.50 mm. The printed widths were not measured independently.
 
-## Reproducing a measurement
+### Reproducing a measurement
 
 Requirements used: Python 3, numpy 2.4.4, scipy 1.17.1, opencv-python 4.13.0, pandas 3.0.2, statsmodels 0.15.0.
 
@@ -98,7 +137,7 @@ python vc_measure_rev6.py images/1_opaque_W_VisionCrack3/1784091624.png \
 
 using the values of that capture from the JSON file (`BC`, `BCY`, `CR`, `CRY`).
 
-## Reproducing the analyses
+### Reproducing the analyses
 
 Run from the `analysis/` folder; the scripts read the data from `../images/` (or from the folder given in the environment variable `VC3_DATA`).
 
@@ -109,13 +148,13 @@ python summarize.py                               # summary of all abl_*.csv in 
 python wood_cause.py                              # Experiment 3, tests of the cause -> wood_cause_*.csv
 ```
 
-## Note on the run log
+### Note on the run log
 
 `results_summary.csv` lists every run of the measurement code. The transparent-fabric captures (FA1-FA10) were measured twice with re-drawn regions of interest; the results reported in the paper are those of the later run (the results in `7_transparent_FA_VisionCrack3/results/`).
 
 ## License
 
 - Code (`*.py`): MIT License, see [`LICENSE`](LICENSE).
-- Data (images, release archives, run log, analysis outputs, GIFs): CC BY 4.0, see [`LICENSE-DATA`](LICENSE-DATA).
+- Data (images, release archives, run log, result files, analysis outputs, GIFs): CC BY 4.0, see [`LICENSE-DATA`](LICENSE-DATA).
 
 If you use the data or code, please cite the paper (reference will be added after publication).
